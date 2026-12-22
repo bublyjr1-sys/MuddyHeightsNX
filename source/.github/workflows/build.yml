@@ -1,0 +1,25 @@
+name: Build Switch NRO
+
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkita64:latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install Switch SDL2
+        run: dkp-pacman -Syu --noconfirm switch-sdl2
+
+      - name: Compile NRO
+        run: make
+
+      - name: Upload NRO Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MuddyHeightsNX
+          path: MuddyHeightsNX.nro
